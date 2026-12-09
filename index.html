@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POTE Brand Introduction</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #E8E4DC
+}
+
+#book {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.page {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.page img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+#track {
+  display: flex;
+  height: 100%;
+  transition: transform 450ms ease;
+  will-change: transform;
+}
+
+.contact-artwork {
+  position: relative;
+  flex: none;
+}
+
+.contact-artwork img {
+  max-width: 100vw;
+  max-height: 100vh;
+}
+
+.contact-links {
+  position: absolute;
+  inset: 0;
+}
+
+.contact-links a {
+  position: absolute;
+}
+
+.contact-links a:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="book">
+  <div id="track">
+    <section class="page"><img src="page-01.png" alt="Page 1"></section>
+    <section class="page"><img src="page-02.png" alt="Page 2"></section>
+    <section class="page"><img src="page-03.png" alt="Page 3"></section>
+    <section class="page"><img src="page-04.png" alt="Page 4"></section>
+    <section class="page"><img src="page-05.png" alt="Page 5"></section>
+    <section class="page"><img src="page-06.png" alt="Page 6"></section>
+    <section class="page"><img src="page-07.png" alt="Page 7"></section>
+    <section class="page"><img src="page-08.png" alt="Page 8"></section>
+    <section class="page">
+  <div class="contact-artwork">
+    <img src="page-09.png" alt="POTE 온라인 판매처 및 연락처">
+
+    <div class="contact-links" inert>
+      <a href="https://www.musinsa.com/brand/pote?gf=F" target="_blank" rel="noopener" aria-label="무신사 POTE"
+         	style="left:1.8%; top:20.8%; width:17.2%; height:4%"></a>
+      <a href="https://www.29cm.co.kr/store/brand/73293?brandId=73293&page=1" target="_blank" rel="noopener" aria-label="29CM POTE"
+        style="left:1.8%; top:27.6%; width:17.2%; height:4%"></a>
+      <a href="https://www.piecesoftaste.com/" target="_blank" rel="noopener" aria-label="POTE 공식 쇼핑몰"
+       style="left:1.8%; top:34.5%; width:17.2%; height:4%""></a>
+
+      <!-- 메일과 전화 링크 수정건 --!>
+      <!--<a href="mailto:info@piecesoftaste.com" target="_blank" rel="noopener" aria-label="POTE에 이메일 보내기"
+         style="left:36%; top:62.7%; width:34%; height:3%"></a>
+      <a href="tel:+82260110001" target="_blank" rel="noopener" aria-label="POTE에 전화하기"
+         style="left:44%; top:68.2%; width:19%; height:3%"></a>--!>
+
+      <a href="https://www.instagram.com/pote.piecesoftaste/" target="_blank" rel="noopener" aria-label="POTE 인스타그램"
+        style="left:1.8%; top:65.4%; width:33%; height:2.5%"></a>
+    </div>
+  </div>
+</section>
+  </div>
+</div>
+
+<script>
+const track = document.getElementById("track");
+const totalPages = track.querySelectorAll(".page").length;
+
+let currentPage = 0;
+let locked = false;
+
+function turnPage(direction) {
+  if (locked) return;
+
+  const nextPage = Math.max(
+    0,
+    Math.min(totalPages - 1, currentPage + direction)
+  );
+
+  if (nextPage === currentPage) return;
+
+  currentPage = nextPage;
+  track.querySelector(".contact-links").inert = currentPage !== totalPages - 1;
+  locked = true;
+  track.style.transform = `translateX(-${currentPage * 100}vw)`;
+
+  setTimeout(() => {
+    locked = false;
+  }, 500);
+}
+
+window.addEventListener("wheel", (event) => {
+  event.preventDefault();
+
+  if (event.deltaY === 0 || Math.abs(event.deltaY) < Math.abs(event.deltaX)) {
+    return;
+  }
+
+  turnPage(event.deltaY > 0 ? 1 : -1);
+}, { passive: false });
+
+window.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+  const isPrevious = event.key === "ArrowLeft" || event.key === "ArrowUp";
+  const isNext = event.key === "ArrowRight" || event.key === "ArrowDown";
+
+  if (!isPrevious && !isNext) return;
+
+  event.preventDefault();
+  if (event.repeat) return;
+
+  turnPage(isNext ? 1 : -1);
+});
+</script>
+
+</body>
+</html>
