@@ -77,6 +77,41 @@ html, body {
   outline-offset: 2px;
 }
 
+#book {
+  height: 100dvh;
+  touch-action: pan-y pinch-zoom;
+}
+
+.page {
+  height: 100%;
+}
+
+.page img {
+  flex: none;
+}
+
+.contact-artwork img {
+  max-height: 100dvh;
+}
+
+/* 모바일버전 작동 가능하게 코드 */
+#book {
+  height: 100dvh;
+  touch-action: pan-y pinch-zoom;
+}
+
+.page {
+  height: 100%;
+}
+
+.page img {
+  flex: none;
+}
+
+.contact-artwork img {
+  max-height: 100dvh;
+}
+
 </style>
 </head>
 
@@ -168,6 +203,32 @@ window.addEventListener("keydown", (event) => {
 
   turnPage(isNext ? 1 : -1);
 });
+
+// 모바일 버전 작동하게 코드
+const book = document.getElementById("book");
+let swipeStart = null;
+
+book.addEventListener("touchstart", (event) => {
+  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+
+book.addEventListener("touchcancel", () => {
+  swipeStart = null;
+}, { passive: true });
+
+book.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+
+  const end = event.changedTouches[0];
+  const dx = end.clientX - swipeStart.clientX;
+  const dy = end.clientY - swipeStart.clientY;
+  swipeStart = null;
+
+  if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return;
+
+  turnPage(dx < 0 ? 1 : -1);
+}, { passive: true });
+
 </script>
 
 </body>
